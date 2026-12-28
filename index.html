@@ -73,7 +73,7 @@
 
     <!-- Right section -->
         <div class="pc-right">
-      <div class="pc-title">Entre a passcode</div>
+      <div class="pc-title">Enter a passcode</div>
       <div class="pc-hint">hint: our birth year!!</div>
       <div class="pc-display" id="passcode-display">
         <div class="pc-slot" id="dot-0">✱</div>
@@ -299,12 +299,10 @@
 
   <div class="disclaimer-content">
     <div class="disclaimer-card">
-      <div class="disclaimer-title">Tiny Disclaimer</div>
+      <div class="disclaimer-title">One More Surprise</div>
 
       <div class="disclaimer-message" id="disclaimer-text">
-        <p>You can stop here if you'd like.</p>
-        <p>But if you continue,<br>I'll get to know you a little better...</p>
-        <p>and maybe you'll get to know me too. </p>
+        <p>There is one last thing for you...</p>
       </div>
 
       <button class="disclaimer-btn" onclick="goTo('screen-video')">Continue <span class="arrow">→</span></button>
@@ -316,43 +314,9 @@
 <!-- SCREEN: VIDEO -->
 <div class="screen" id="screen-video">
   <video id="video-player" class="video-player" controls playsinline preload="none">
-    <source src="./src/video/1007.mp4" type="video/mp4">
+    <source src="./src/video/story.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
-</div>
-
-<!-- SCREEN: Q&A INTRO -->
-<div class="screen" id="screen-qa-intro">
-  <div class="qa-intro-content">
-    <div class="qa-intro-text">
-      <p>So you are interested huh?</p>
-      <p>Then Let's start Q&A Quiz! For each question, just answer honestly and I'll do the same. 💕</p>
-    </div>
-    <button class="qa-start-btn" onclick="goTo('screen-qa')">Start</button>
-  </div>
-</div>
-
-<!-- SCREEN: Q&A QUESTIONS -->
-<div class="screen" id="screen-qa">
-  <div class="qa-sparkle-layer" id="qa-sparkle-layer"></div>
-
-  <div class="qa-screen-content">
-    <div class="qa-header">
-      <div class="qa-header-title">💗 Q&A Time 💗</div>
-      <div class="qa-progress-bar">
-        <div class="qa-progress-fill" id="qa-progress-fill"></div>
-      </div>
-      <div class="qa-progress-label" id="qa-progress-label">1 / 10</div>
-    </div>
-
-    <div class="qa-card-container" id="qa-card-container"></div>
-
-    <div class="qa-nav-row" id="qa-nav-row">
-      <button class="qa-nav-btn" id="qa-prev-btn" onclick="prevQuestion()">← Back</button>
-      <button class="qa-nav-btn qa-nav-next" id="qa-next-btn" onclick="nextQuestion()">Next →</button>
-      <button class="qa-nav-btn qa-nav-finish" id="qa-finish-btn" onclick="showQAResults()" style="display:none">See Results </button>
-    </div>
-  </div>
 </div>
 
 <!-- SCREEN: LETTER  -->
@@ -364,86 +328,29 @@
 
       <div class="letter-title-wrap">
         <div class="letter-heart-icon">🎂</div>
-        <div class="letter-title-top">HAPPY BIRTHDAY!</div>
-        <div class="letter-title-main">SHOON</div>
+        <div class="letter-title-top">Happy Birthday, My Brother!</div>
+        <div class="letter-title-main">To My Best Friend ❤️</div>
         <div class="letter-heart-icon">🎂</div>
       </div>
 
       <div class="letter-body">
-  <p>Okay so... hi 👋 I know we've only known each other for a few months, but honestly? It feels like way longer than that. In the best way possible. 🌸</p>
-
-  <p>You came into my life kind of out of nowhere and somehow just made everything a little more fun, a little more bright, a little more worth paying attention to. </p>
-
-  <p>So on your birthday, I just want you to know — you're genuinely one of the coolest people I've ever met. And I'm really glad the universe decided we should cross paths. </p>
+  <p>Dear Best Friend,</p>
+  <p>I don't know where to start, but I just want to say that you are one of the most precious people in my life. Some people come into our lives and make everything beautiful, and you are one of those people.</p>
+  <p>Life is not always perfect, but having a friend like you makes the journey much easier and happier. Thank you for every laugh, every crazy moment, every conversation, and every time you stood by me.</p>
+  <p>I may not express it every day, but your friendship means a lot to me. You are not just my best friend; you are like a brother I got by choice. I hope our friendship stays the same, no matter how much life changes or how far our paths take us.</p>
+  <p>On your special day, I pray that Allah blesses you with endless happiness, good health, success, peace, and everything your heart wishes for. May all your dreams come true, and may you always have reasons to smile.</p>
+  <p>One thing I want you to remember:<br>No matter where life takes us, no matter how busy we become, you will always have a special place in my heart. Real friendships don't need daily conversations; they just need genuine hearts.</p>
+  <p>Stay blessed, keep smiling, and never change the beautiful person you are.</p>
 
   <div class="letter-closing">
-    <p>HAPPY BIRTHDAY Miles"!! 🎉</p>
-    <p>Hope today is as amazing as you are 💕</p>
-    <p class="letter-xxx">— your biggest fan </p>
+    <p>Once again, Happy Birthday, My Best Friend! ❤️🎉</p>
+    <p>With lots of love and prayers,</p>
+    <p class="letter-xxx">Your Best Friend Forever! ❤️</p>
   </div>
 </div>
 
       <button class="btn-back letter-back-btn" onclick="goTo('screen-gifts')">← Back</button>
     </div>
-  </div>
-</div>
-
-<!-- SCREEN: DATE PICKER -->
-<div class="screen" id="screen-date-picker">
-
-  <!-- Ambient bokeh hearts -->
-  <div class="dp-bg-hearts" id="dp-bg-hearts"></div>
-
-  <div class="dp-scroll-wrap">
-    <div class="dp-inner" id="dp-picker-wrap">
-
-      <!-- Header -->
-      <div class="dp-header">
-        <div class="dp-header-title">Pick Our Date</div>
-        <div class="dp-header-sub">When should we go? 💕</div>
-      </div>
-
-      <!-- Calendar -->
-      <div class="dp-card dp-calendar-card">
-        <div class="cal-nav">
-          <button class="cal-nav-btn" onclick="calPrevMonth()">‹</button>
-          <div class="cal-month-label" id="cal-month-label">June 2025</div>
-          <button class="cal-nav-btn" onclick="calNextMonth()">›</button>
-        </div>
-        <div id="cal-grid"></div>
-      </div>
-
-      <!-- Selected date label -->
-      <div class="dp-selected-label" id="dp-selected-label">Tap a date above 💗</div>
-
-      <!-- Answers recap (collapsible) -->
-      <div class="dp-card dp-answers-card">
-        <div class="dp-answers-title" onclick="toggleAnswersSummary()">
-          📋 Your Q&amp;A Answers <span class="dp-toggle-icon" id="dp-toggle-icon">▾</span>
-        </div>
-        <div class="dp-answers-body" id="dp-answers-body" style="display:none">
-          <div id="dp-answers-summary"></div>
-        </div>
-      </div>
-
-      <!-- Send button -->
-      <button class="dp-send-btn" id="dp-send-btn" onclick="sendDateEmail()" disabled>
-        💌 Send to Him
-      </button>
-
-      <p class="dp-send-hint">This will notify him of the date you picked 🎀</p>
-
-    </div>
-
-    <!-- Success state (hidden until sent) -->
-    <div class="dp-success" id="dp-success" style="display:none">
-
-      <div class="dp-success-title">He's been notified!</div>
-      <div class="dp-success-date"></div>
-      <div class="dp-success-note">Your date is confirmed 💕</div>
-      <div class="dp-success-sub">Can't wait to see you 🥰</div>
-    </div>
-
   </div>
 </div>
 
@@ -453,12 +360,10 @@
 
 <!-- Background music -->
 <audio id="bg-music" loop>
-  <source src="./src/music/「Crush_-_Tessa_Violet__lyrics_🍭」(256k).mp3" type="audio/mp3">
+  <source src="./src/music/song.mp3" type="audio/mpeg">
 </audio>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="./src/js/app.js"></script> 
-<script src="./src/js/question.js"></script>
 </body>
 
 </html>

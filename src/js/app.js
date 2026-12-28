@@ -16,7 +16,7 @@
   }
 })();
 
-const CORRECT = '2004';
+const CORRECT = '2008';
 let entered = '';
 
 function pressKey(k) {
@@ -86,10 +86,13 @@ function goTo(id) {
     if (id === 'screen-miss') setupKissBackground();
     if (id === 'screen-gifts') startGiftsScreen();
     if (id === 'screen-photo-gallery') initPhotoGallery();
-    if (id === 'screen-letter') initLetterHearts();
+    if (id === 'screen-letter') {
+      initLetterHearts();
+      // Show the music button again (it is hidden during the video)
+      document.getElementById('music-btn').style.display = '';
+      if (!musicPlaying) toggleMusic();
+    }
     if (id === 'screen-disclaimer') initDisclaimerScreen();
-    if (id === 'screen-qa') { initQA(); initQASparkles(); }
-    if (id === 'screen-date-picker') { initDatePicker(); initDPHearts(); }
     // Reset passcode state when going back to start
     if (id === 'screen-passcode') {
       entered = '';
@@ -275,7 +278,7 @@ function blowCandles() {
   setTimeout(() => {
     document.getElementById('blow-btn').classList.add('hidden');
     const msg = document.getElementById('wish-msg');
-    msg.textContent = '🎉 Happy Birthday Shoon!!! 🎂';
+    msg.textContent = '🎉 Happy Birthday, My Best Friend! 🎂';
     msg.classList.add('visible');
     document.getElementById('btn-back-cake').classList.remove('hidden');
     launchConfetti();
@@ -324,12 +327,12 @@ function launchConfetti() {
 // PHOTO GALLERY
 
 const galleryPhotos = [
-  { src: './src/img/photosession/gorgerous.jpg', cap: ' Gorgeousaurus' },
-  { src: './src/img/photosession/honeypie.jpg', cap: 'Prettiest Innocent Girl' },
-  { src: './src/img/photosession/smile.jpg', cap: 'Prettiest Smile That Ive Ever Seen' },
-  { src: './src/img/photosession/cutie.jpg', cap: 'Cutiepie' },
-  { src: './src/img/photosession/pretty-girl.jpg', cap: 'Beautiful Girl Of ALL times' },
-  { src: './src/img/photosession/airport.jpg', cap: 'AIRPORT!!!!!' }
+  { src: './src/img/photosession/gorgerous.jpg', cap: 'My Brother' },
+  { src: './src/img/photosession/honeypie.jpg', cap: 'Best Friend Forever' },
+  { src: './src/img/photosession/smile.jpg', cap: 'That Smile' },
+  { src: './src/img/photosession/cutie.jpg', cap: 'Good Times' },
+  { src: './src/img/photosession/pretty-girl.jpg', cap: 'Partner In Crime' },
+  { src: './src/img/photosession/airport.jpg', cap: 'Memories' }
 ];
 
 function openModal(idx) {
@@ -419,50 +422,11 @@ function setupVideoScreen() {
 
   if (videoPlayer) {
     videoPlayer.onended = function() {
-      goTo('screen-qa-intro');
+      goTo('screen-letter');
     };
     videoPlayer.play().catch(() => {
       videoPlayer.muted = true;
       videoPlayer.play().catch(() => {});
     });
-  }
-}
-
-function toggleAnswersSummary() {
-  const body = document.getElementById('dp-answers-body');
-  const icon = document.getElementById('dp-toggle-icon');
-  if (!body) return;
-  const isOpen = body.style.display !== 'none';
-  body.style.display = isOpen ? 'none' : 'block';
-  if (icon) icon.classList.toggle('open', !isOpen);
-  // populate on first open
-  if (!isOpen) {
-    const stored = JSON.parse(localStorage.getItem('shoon_answers') || '{}');
-    const summary = document.getElementById('dp-answers-summary');
-    if (summary && stored.answers) {
-      summary.innerHTML = stored.answers
-        .filter(a => a.answer !== '—' && !a.question.includes('big one'))
-        .map(a => `<div class="dp-answer-row"><span>${a.question}</span><strong>${a.answer}</strong></div>`)
-        .join('');
-    }
-  }
-}
-
-function initDPHearts() {
-  const bg = document.getElementById('dp-bg-hearts');
-  if (!bg || bg.children.length > 0) return;
-  const emojis = ['💕','🌸','✨','💗','🎀'];
-  for (let i = 0; i < 14; i++) {
-    const h = document.createElement('div');
-    h.className = 'dp-floating-heart';
-    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
-    h.style.cssText = `
-      left:${Math.random()*100}%;
-      top:${Math.random()*100}%;
-      font-size:${16+Math.random()*20}px;
-      --dur:${3+Math.random()*4}s;
-      --delay:${Math.random()*4}s;
-    `;
-    bg.appendChild(h);
   }
 }
